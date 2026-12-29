@@ -1,0 +1,65 @@
+IT Troubleshooting Toolkit - System Health Check
+Host         : cursor
+User         : ubuntu
+Started      : 2026-12-29 07:08:30 +0000
+Mode         : read-only
+
+========================================================================
+Operating system and uptime
+========================================================================
+OS           : Ubuntu 24.04.5 LTS
+Kernel       : Linux 6.12.120+ x86_64 GNU/Linux
+Uptime       :  07:08:30 up 6 min,  0 user,  load average: 0.41, 0.17, 0.08
+Uptime secs  : 377.42
+
+========================================================================
+CPU
+========================================================================
+Architecture : x86_64
+CPU(s)       : 4
+On-line CPU(s) list : 0-3
+Model name   : Intel(R) Xeon(R) Processor
+Thread(s) per core : 1
+Core(s) per socket : 4
+NUMA node0 CPU(s) : 0-3
+Load average : 0.41 0.17 0.08
+nproc        : 4
+
+========================================================================
+Memory
+========================================================================
+               total        used        free      shared  buff/cache   available
+Mem:            15Gi        10Gi       3.6Gi        11Mi       1.6Gi       4.9Gi
+Swap:             0B          0B          0B
+Used memory  : 68.7%
+
+========================================================================
+Disk
+========================================================================
+Filesystem     Type  Size  Used Avail Use% Mounted on
+/dev/vdc       ext4  254G  7.7G  246G   4% /
+
+
+========================================================================
+Pending reboot
+========================================================================
+No common pending-reboot indicators were found.
+
+========================================================================
+Failed services
+========================================================================
+Unable to query systemd failed units.
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+
+========================================================================
+Recent critical / error journal lines
+========================================================================
+No journal lines at priority err or higher.
+
+========================================================================
+Summary
+========================================================================
+Finished     : 2026-12-29 07:08:30 +0000
+Report       : /tmp/toolkit-reports2/SystemHealth-cursor-20261229-070830.txt
+This script did not change system configuration.
