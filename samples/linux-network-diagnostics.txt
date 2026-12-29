@@ -1,0 +1,85 @@
+IT Troubleshooting Toolkit - Network Diagnostics
+Host         : cursor
+User         : ubuntu
+Started      : 2026-12-29 07:08:24 +0000
+Target host  : 1.1.1.1
+DNS name     : microsoft.com
+TCP port     : 443
+Mode         : read-only
+
+========================================================================
+IP configuration
+========================================================================
+ip -brief address
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp0s3           UP             172.30.0.2/24 fe80::802b:38ff:fe3d:bcd0/64 
+docker0          DOWN           172.17.0.1/16 
+
+ip route
+default via 172.30.0.1 dev enp0s3 
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown 
+172.30.0.0/24 dev enp0s3 proto kernel scope link src 172.30.0.2 
+
+========================================================================
+Default gateway reachability
+========================================================================
+Pinging gateway 172.30.0.1 ...
+PING 172.30.0.1 (172.30.0.1) 56(84) bytes of data.
+
+--- 172.30.0.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1028ms
+
+Gateway ping failed. ICMP may be filtered.
+
+========================================================================
+DNS resolution for microsoft.com
+========================================================================
+dig +short microsoft.com
+198.18.128.5
+
+dig microsoft.com
+
+; <<>> DiG 9.18.39-0ubuntu0.24.04.9-Ubuntu <<>> microsoft.com
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13110
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;microsoft.com.			IN	A
+
+;; ANSWER SECTION:
+microsoft.com.		30	IN	A	198.18.128.5
+
+;; Query time: 0 msec
+;; SERVER: 198.18.0.53#53(198.18.0.53) (UDP)
+;; WHEN: Tue Dec 29 07:08:27 UTC 2026
+;; MSG SIZE  rcvd: 47
+
+
+========================================================================
+Ping 1.1.1.1
+========================================================================
+PING 1.1.1.1 (1.1.1.1) 56(84) bytes of data.
+
+--- 1.1.1.1 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1015ms
+
+Ping did not succeed. ICMP may be blocked even when TCP works.
+
+========================================================================
+Traceroute to 1.1.1.1
+========================================================================
+Skipped by --skip-traceroute.
+
+========================================================================
+TCP port test
+========================================================================
+TCP 1.1.1.1:443 succeeded.
+
+========================================================================
+Summary
+========================================================================
+Finished     : 2026-12-29 07:08:30 +0000
+Report       : /tmp/toolkit-reports2/NetworkDiagnostics-cursor-20261229-070824.txt
+This script did not change network configuration.
